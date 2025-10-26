@@ -1,0 +1,58 @@
+---
+---
+const projectId = process.env.SANITY_PROJECT_ID || '';
+const dataset = process.env.SANITY_DATASET || '';
+
+let projects = [];
+if (projectId && dataset) {
+  try {
+    // GROQ to select fields; mainImage resolved to asset->url
+    const groq = '*[_type == "project"]{title, description, "image": mainImage.asset->url, projectLink, codeLink, technologies}';
+    const url = `https://${projectId}.api.sanity.io/v2024-01-01/data/query/${dataset}?query=${encodeURIComponent(groq)}`;
+    const res = await fetch(url);
+    const data = await res.json();
+    if (data && data.result) projects = data.result;
+  } catch (err) {
+    console.error('Failed to fetch projects from Sanity:', err);
+  }
+}
+---
+
+<section id="projects" class="py-16">
+  <div class="container">
+    <h2 class="text-2xl font-bold">Proyek Unggulan</h2>
+    <p class="text-gray-600 mt-2">Di bawah ini adalah proyek-proyek yang dikelola lewat Sanity (gunakan env vars untuk menghubungkan).</p>
+
+    <div class="mt-6 grid gap-6 grid-cols-1 md:grid-cols-2">
+      {projects.length === 0 ? (
+        <!-- Placeholder card(s) -->
+        <article class="p-4 bg-gray-50 rounded-lg shadow-sm hover:shadow-md transition">
+          <img src="/images/placeholder-project.svg" alt="project" class="w-full h-44 object-cover rounded" />
+          <h3 class="mt-3 font-semibold">Project Placeholder</h3>
+          <p class="text-gray-600">Deskripsi singkat proyek akan diambil dari Sanity.</p>
+          <div class="mt-3 flex gap-3">
+            <a class="text-sm px-3 py-2 bg-white border rounded" href="#">Live Demo</a>
+            <a class="text-sm px-3 py-2 bg-white border rounded" href="#">Lihat Kode</a>
+          </div>
+        </article>
+      ) : (
+        projects.map((p) => (
+          <article class="p-4 bg-gray-50 rounded-lg shadow-sm hover:shadow-md transition">
+            <img src={p.image || '/images/placeholder-project.svg'} alt={p.title} class="w-full h-44 object-cover rounded" />
+            <h3 class="mt-3 font-semibold">{p.title}</h3>
+            <p class="text-gray-600">{p.description}</p>
+            <div class="mt-3 flex gap-3">
+              <a class="text-sm px-3 py-2 bg-white border rounded" href={p.projectLink || '#'} target="_blank" rel="noreferrer">Live Demo</a>
+              <a class="text-sm px-3 py-2 bg-white border rounded" href={p.codeLink || '#'} target="_blank" rel="noreferrer">Lihat Kode</a>
+            </div>
+            <div class="mt-3 flex flex-wrap gap-2">
+              {p.technologies?.map((t) => (
+                <span class="px-3 py-1 bg-gray-100 rounded-full text-sm">{t}</span>
+              ))}
+            </div>
+          </article>
+        ))
+      )}
+    </div>
+  </div>
+</section>

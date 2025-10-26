@@ -1,0 +1,30 @@
+---
+---
+<nav id="site-navbar" class="fixed top-0 left-0 right-0 z-30 transition-colors">
+  <div class="container flex items-center justify-between py-4">
+    <div class="flex items-center gap-4">
+      <div class="font-bold">MAP</div>
+      <div class="hidden md:flex gap-6 text-sm text-gray-900">
+        <a href="#projects">Proyek</a>
+        <a href="#about">Tentang Saya</a>
+        <a href="#contact">Kontak</a>
+      </div>
+    </div>
+    <div class="flex items-center gap-4">
+      <a class="hidden md:inline-block bg-black text-white px-4 py-2 rounded-md text-sm" href="/cv.pdf" download>Download CV</a>
+      <button id="mobile-nav-toggle" class="md:hidden">☰</button>
+    </div>
+  </div>
+</nav>
+
+<script>
+// navbar scroll effect
+const nav = document.getElementById('site-navbar');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 100) {
+    nav.classList.add('bg-white', 'shadow-sm');
+  } else {
+    nav.classList.remove('bg-white', 'shadow-sm');
+  }
+});
+</script>
