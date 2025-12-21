@@ -11,14 +11,143 @@ html, body, #root {
   height: 100%;
 }
 
+:root{
+  --bg: #0f1720;
+  --surface: #0b0f14;
+  --text: #ffffff;
+  --muted: rgba(255,255,255,0.65);
+  --card-bg: rgba(255,255,255,0.02);
+  --accent-start: #39c5d3;
+  --accent-mid: #b59f6f;
+  --accent-end: #f28b3b;
+}
+
+[data-theme="light"]{
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --text: #111827;
+  --muted: rgba(17,24,39,0.6);
+  --card-bg: #f8fafc;
+  --accent-start: #0ea5a4;
+  --accent-mid: #b59f6f;
+  --accent-end: #f97316;
+}
+
 body {
   font-family: var(--font-sans);
-  background-color: #ffffff;
-  color: #111827;
+  background-color: var(--bg);
+  color: var(--text);
 }
 
 .container {
-  max-width: 1100px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 2rem;
 }
+
+@media (max-width: 640px) {
+  .container {
+    padding: 1.25rem;
+  }
+}
+
+/* Accent gradient bar used in hero and sections */
+.accent-bar {
+  height: 18px;
+  border-radius: 6px;
+  background: linear-gradient(90deg,var(--accent-start) 0%,var(--accent-mid) 50%,var(--accent-end) 100%);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.45) inset;
+}
+
+/* Large hero heading styles */
+.hero-title {
+  font-size: 6.5rem;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.hero-sub {
+  color: rgba(255,255,255,0.85);
+}
+
+/* Projects card tweaks for dark theme */
+.project-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+.muted { color: var(--muted); }
+
+/* Theme toggle button */
+.theme-toggle {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.08);
+  color: var(--text);
+  padding: 8px 10px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.theme-toggle:hover{ opacity: 0.9; }
+
+/* Responsive adjustments for hero title */
+@media (max-width: 1024px) {
+  .hero-title {
+    font-size: 3.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-title {
+    font-size: 2.4rem;
+    line-height: 1.05;
+  }
+  .accent-bar { height: 12px; }
+}
+
+/* Navbar theme-aware background handling
+   - when scrolled we add a `.scrolled` class via JS
+   - CSS decides white background for light theme and dark background for dark theme
+*/
+#site-navbar{
+  background: transparent;
+  transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
+}
+
+/* scrolled state defaults to dark-ish background (for dark theme) */
+#site-navbar.scrolled{
+  background: rgba(10,12,16,0.85);
+}
+
+/* Light theme: navbar should be white when scrolled */
+[data-theme="light"] #site-navbar{
+  color: var(--text);
+}
+[data-theme="light"] #site-navbar.scrolled{
+  background: rgba(255,255,255,0.98);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+/* Ensure buttons/links in navbar adapt - rely on var(--text) / --muted */
+#site-navbar a, #site-navbar .muted, #site-navbar .theme-toggle{
+  color: inherit;
+}
+
+/* CV Button specific styles to override inheritance and provide contrast */
+#site-navbar .btn-cv {
+  background-color: #ffffff;
+  color: #000000;
+  border: 1px solid transparent;
+}
+
+/* In light mode, keep white but add border/shadow for visibility against white nav */
+[data-theme="light"] #site-navbar .btn-cv {
+  background-color: #ffffff;
+  color: #111827;
+  border-color: #e5e7eb;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+

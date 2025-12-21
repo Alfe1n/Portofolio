@@ -18,7 +18,13 @@ npm install
 # 2) Jalankan dev server
 npm run dev
 ```
+PS C:\Users\TUF GAMING\OneDrive\Documents\Projects\Portofolio> npm run dev
 
+> portfolio-vrd@0.1.0 dev
+> astro dev
+
+Node.js v16.20.2 is not supported by Astro!
+Please upgrade Node.js to a supported version: ">=18.20.8"
 Catatan & langkah selanjutnya:
 - Proyek ini sengaja ringan: three.js di-load via CDN untuk memudahkan setup. Jika mau, kita bisa pindahkan ke dependensi npm.
 - Untuk menghubungkan Sanity: jalankan `npm install -g @sanity/cli` lalu `sanity init` di folder terpisah, lalu salin file schema `sanity/schemas/project.js` ke studio Anda.
